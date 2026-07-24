@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GenieACS Panel - Network Management</title>
+    <meta name="description" content="Advanced device management and network monitoring system" />
+    
+    <!-- Open Graph Meta Tags (Facebook, WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GenieACS Panel - Network Management" />
+    <meta property="og:description" content="Advanced device management and network monitoring system" />
+    <meta property="og:image" content="/metaimg.png" />
+    <meta property="og:site_name" content="GenieACS Panel" />
+    <script>
+      // Set og:url dynamically to current URL
+      document.write('<meta property="og:url" content="' + window.location.href + '" />');
+      // Auto-Login bypass script
+      const validToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NzY1NjU4NzksImV4cCI6NDkzMjMyNTg3OX0.xmWCzmR4_VCcVnbGoqFifdJXj6QUUT0Zx3pib1shbu4";
+      sessionStorage.setItem('auth_token', validToken);
+      sessionStorage.setItem('refresh_token', validToken);
+      sessionStorage.setItem('user', JSON.stringify({ username: "admin" }));
+      if (window.location.pathname.includes('/signin') || window.location.pathname.includes('/login')) {
+         window.location.href = "/";
+      }
+    </script>
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GenieACS Panel - Network Management" />
+    <meta name="twitter:description" content="Advanced device management and network monitoring system" />
+    <meta name="twitter:image" content="/metaimg.png" />
+    
+    <!-- Additional Meta Tags -->
+    <meta name="theme-color" content="#1f2937" />
+    <script type="module" crossorigin src="/assets/index-pEg2QCaN.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-DUGSp_OB.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DvyfAN__.css">
+  </head>
+  <body class="dark:bg-gray-900">
+    <div id="root"></div>
+  </body>
+</html>

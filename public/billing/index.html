@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing Management - GenieACS Panel</title>
+  <meta name="description" content="Sistem Pengelolaan Billing ISP Terintegrasi" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/billing/billing.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="url(#lg)"/><path d="M10 22V14l6-4 6 4v8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 22v-4h4v4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+        <span class="sidebar-title">ISP Billing</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="3" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="customers" id="nav-customers">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Pelanggan</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="packages" id="nav-packages">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4M4 7l8 4M4 7v10l8 4m0-10v10"/></svg>
+        <span>Paket Internet</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="invoices" id="nav-invoices">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <span>Tagihan</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="mikrotik" id="nav-mikrotik">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/></svg>
+        <span>MikroTik</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="pppoe-monitor" id="nav-pppoe-monitor">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>PPPoE Monitor</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="pppoe-profiles" id="nav-pppoe-profiles">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>PPPoE Profile</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="whatsapp" id="nav-whatsapp">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a href="/" class="nav-item nav-back">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Kembali ke Panel</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="mainContent" class="main-content">
+    <header class="topbar">
+      <button id="mobileMenuBtn" class="mobile-menu-btn">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 id="pageTitle" class="page-title">Dashboard</h1>
+      <div class="topbar-right">
+        <span class="connection-badge" id="connectionBadge"><span class="badge-dot"></span><span id="connectionText">Connecting...</span></span>
+      </div>
+    </header>
+
+    <div class="content-area">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="tab-dashboard" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card stat-blue">
+            <div class="stat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div class="stat-info"><span class="stat-label">Total Pelanggan</span><span class="stat-value" id="statCustomers">-</span></div>
+          </div>
+          <div class="stat-card stat-green">
+            <div class="stat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <div class="stat-info"><span class="stat-label">Aktif</span><span class="stat-value" id="statActive">-</span></div>
+          </div>
+          <div class="stat-card stat-amber">
+            <div class="stat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg></div>
+            <div class="stat-info"><span class="stat-label">Terisolir</span><span class="stat-value" id="statIsolated">-</span></div>
+          </div>
+          <div class="stat-card stat-purple">
+            <div class="stat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+            <div class="stat-info"><span class="stat-label">Pendapatan Bulan Ini</span><span class="stat-value" id="statRevenue">-</span></div>
+          </div>
+          <div class="stat-card stat-red">
+            <div class="stat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <div class="stat-info"><span class="stat-label">Belum Dibayar</span><span class="stat-value" id="statUnpaid">-</span></div>
+          </div>
+          <div class="stat-card stat-red">
+            <div class="stat-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <div class="stat-info"><span class="stat-label">Jatuh Tempo</span><span class="stat-value" id="statOverdue">-</span></div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header"><h3>📊 Trend Pendapatan (6 Bulan)</h3></div>
+            <div class="card-body" id="revenueTrend"><div class="empty-state">Memuat...</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>📋 Tagihan Terbaru</h3></div>
+            <div class="card-body" id="recentInvoices"><div class="empty-state">Memuat...</div></div>
+          </div>
+          <div class="card" style="grid-column:1/-1">
+            <div class="card-header"><h3>👥 Pelanggan Terbaru</h3></div>
+            <div class="card-body" id="recentCustomers"><div class="empty-state">Memuat...</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CUSTOMERS ===== -->
+      <section id="tab-customers" class="tab-content">
+        <div class="section-header">
+          <h2>Manajemen Pelanggan</h2>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="openModal('customerModal')">➕ Tambah Pelanggan</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="text" id="custSearch" class="form-input" placeholder="🔍 Cari nama, username, telepon..." />
+          <select id="custStatusFilter" class="form-input filter-select">
+            <option value="">Semua Status</option>
+            <option value="active">Aktif</option>
+            <option value="isolated">Terisolir</option>
+            <option value="inactive">Non-Aktif</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="card-body table-wrapper">
+            <table class="data-table" id="customersTable">
+              <thead><tr><th>Nama / Alamat</th><th>Username PPP</th><th>Paket / Harga</th><th>Router</th><th>Telepon</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="customersBody"><tr><td colspan="7" class="empty-state">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PACKAGES ===== -->
+      <section id="tab-packages" class="tab-content">
+        <div class="section-header">
+          <h2>Manajemen Paket Internet</h2>
+          <button class="btn btn-primary" onclick="openModal('packageModal')">➕ Tambah Paket</button>
+        </div>
+        <div class="card">
+          <div class="card-body table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Nama Paket</th><th>Kecepatan</th><th>Harga (Rp)</th><th>Normal Profile</th><th>Isolir Profile</th><th>Deskripsi</th><th>Aksi</th></tr></thead>
+              <tbody id="packagesBody"><tr><td colspan="7" class="empty-state">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== INVOICES ===== -->
+      <section id="tab-invoices" class="tab-content">
+        <div class="section-header">
+          <h2>Manajemen Tagihan</h2>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="openModal('invoiceModal')">➕ Buat Tagihan</button>
+            <button class="btn btn-secondary" onclick="openModal('bulkInvoiceModal')">📦 Generate Massal</button>
+            <button class="btn btn-green" onclick="broadcastReminder()">📢 Broadcast Reminder WA</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="invStatusFilter" class="form-input filter-select">
+            <option value="">Semua Status</option>
+            <option value="unpaid">Belum Bayar</option>
+            <option value="paid">Lunas</option>
+          </select>
+          <input type="month" id="invMonthFilter" class="form-input filter-select" />
+        </div>
+        <div class="card">
+          <div class="card-body table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Pelanggan</th><th>Jumlah</th><th>Jatuh Tempo</th><th>Dibayar</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="invoicesBody"><tr><td colspan="7" class="empty-state">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MIKROTIK ===== -->
+      <section id="tab-mikrotik" class="tab-content">
+        <div class="section-header">
+          <h2>Manajemen Router MikroTik</h2>
+          <button class="btn btn-primary" onclick="openModal('mikrotikModal')">➕ Tambah Router</button>
+        </div>
+        <div class="routers-grid" id="routersGrid"><div class="empty-state">Memuat...</div></div>
+      </section>
+
+      <!-- ===== PPPoE MONITOR ===== -->
+      <section id="tab-pppoe-monitor" class="tab-content">
+        <div class="section-header">
+          <h2>PPPoE Monitor - Koneksi Aktif</h2>
+          <div class="header-actions">
+            <select id="pppoeRouterSelect" class="form-input filter-select" onchange="loadPPPoEActive()">
+              <option value="">Pilih Router...</option>
+            </select>
+            <button class="btn btn-secondary" onclick="loadPPPoEActive()">🔄 Refresh</button>
+          </div>
+        </div>
+        <div class="pppoe-stats" id="pppoeStats"></div>
+        <div class="card">
+          <div class="card-body table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Username</th><th>Service</th><th>Caller ID (MAC)</th><th>Address</th><th>Uptime</th><th>Encoding</th><th>Aksi</th></tr></thead>
+              <tbody id="pppoeActiveBody"><tr><td colspan="7" class="empty-state">Pilih router untuk melihat koneksi aktif</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PPPoE PROFILES ===== -->
+      <section id="tab-pppoe-profiles" class="tab-content">
+        <div class="section-header">
+          <h2>PPPoE Profile Management</h2>
+          <div class="header-actions">
+            <select id="profileRouterSelect" class="form-input filter-select" onchange="loadPPPoEProfiles()">
+              <option value="">Pilih Router...</option>
+            </select>
+            <button class="btn btn-primary" onclick="openModal('pppoeProfileModal')">➕ Tambah Profile</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-body table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Nama</th><th>Local Address</th><th>Remote Address</th><th>Rate Limit</th><th>Parent Queue</th><th>DNS</th><th>Aksi</th></tr></thead>
+              <tbody id="pppoeProfilesBody"><tr><td colspan="7" class="empty-state">Pilih router untuk melihat PPPoE profiles</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WHATSAPP ===== -->
+      <section id="tab-whatsapp" class="tab-content">
+        <div class="section-header"><h2>WhatsApp Gateway</h2></div>
+        <div class="wa-container">
+          <div class="card wa-status-card">
+            <div class="card-header"><h3>Status Koneksi</h3></div>
+            <div class="card-body" id="waStatusArea"><div class="wa-status-indicator"><div class="wa-spinner"></div><span>Memeriksa...</span></div></div>
+          </div>
+          <div class="card wa-send-card">
+            <div class="card-header"><h3>Kirim Pesan Test</h3></div>
+            <div class="card-body">
+              <div class="form-group"><label for="waTo">Nomor Tujuan (628xxx)</label><input type="text" id="waTo" class="form-input" placeholder="628xxxxxxxxxx" /></div>
+              <div class="form-group"><label for="waMessage">Pesan</label><textarea id="waMessage" class="form-input" rows="3" placeholder="Ketik pesan..."></textarea></div>
+              <button class="btn btn-green" onclick="sendTestWA()">📨 Kirim Pesan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  MODALS                                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Add Customer -->
+  <div id="customerModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Tambah Pelanggan Baru</h3><button class="modal-close" onclick="closeModal('customerModal')">&times;</button></div>
+      <form id="customerForm" onsubmit="submitCustomer(event)"><div class="modal-body">
+        <div class="form-row"><div class="form-group"><label>Nama Lengkap</label><input type="text" name="name" class="form-input" required /></div><div class="form-group"><label>No. Telepon</label><input type="text" name="phone" class="form-input" placeholder="628xxx" required /></div></div>
+        <div class="form-group"><label>Alamat</label><textarea name="address" class="form-input" rows="2"></textarea></div>
+        <div class="form-row"><div class="form-group"><label>Username PPPoE</label><input type="text" name="username_ppp" class="form-input" required /></div><div class="form-group"><label>Password PPPoE</label><input type="text" name="password_ppp" class="form-input" required /></div></div>
+        <div class="form-row"><div class="form-group"><label>Paket Internet</label><select name="package_id" class="form-input" id="custPackageSelect" required><option value="">Pilih Paket</option></select></div><div class="form-group"><label>Router MikroTik</label><select name="mikrotik_id" class="form-input" id="custRouterSelect" required><option value="">Pilih Router</option></select></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('customerModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form>
+    </div>
+  </div>
+
+  <!-- Edit Customer -->
+  <div id="editCustomerModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Edit Pelanggan</h3><button class="modal-close" onclick="closeModal('editCustomerModal')">&times;</button></div>
+      <form id="editCustomerForm" onsubmit="submitEditCustomer(event)"><div class="modal-body">
+        <input type="hidden" name="id" id="editCustId" />
+        <div class="form-row"><div class="form-group"><label>Nama Lengkap</label><input type="text" name="name" id="editCustName" class="form-input" required /></div><div class="form-group"><label>No. Telepon</label><input type="text" name="phone" id="editCustPhone" class="form-input" /></div></div>
+        <div class="form-group"><label>Alamat</label><textarea name="address" id="editCustAddress" class="form-input" rows="2"></textarea></div>
+        <div class="form-row"><div class="form-group"><label>Username PPPoE</label><input type="text" name="username_ppp" id="editCustUsername" class="form-input" required /></div><div class="form-group"><label>Password PPPoE</label><input type="text" name="password_ppp" id="editCustPassword" class="form-input" /></div></div>
+        <div class="form-row"><div class="form-group"><label>Paket Internet</label><select name="package_id" class="form-input" id="editCustPackageSelect"><option value="">Pilih Paket</option></select></div><div class="form-group"><label>Router MikroTik</label><select name="mikrotik_id" class="form-input" id="editCustRouterSelect"><option value="">Pilih Router</option></select></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('editCustomerModal')">Batal</button><button type="submit" class="btn btn-primary">Update</button></div></form>
+    </div>
+  </div>
+
+  <!-- Customer Detail -->
+  <div id="customerDetailModal" class="modal-overlay">
+    <div class="modal modal-lg"><div class="modal-header"><h3>Detail Pelanggan</h3><button class="modal-close" onclick="closeModal('customerDetailModal')">&times;</button></div>
+      <div class="modal-body" id="customerDetailBody"><div class="empty-state">Memuat...</div></div>
+    </div>
+  </div>
+
+  <!-- Add Package -->
+  <div id="packageModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Tambah Paket Internet</h3><button class="modal-close" onclick="closeModal('packageModal')">&times;</button></div>
+      <form id="packageForm" onsubmit="submitPackage(event)"><div class="modal-body">
+        <div class="form-row"><div class="form-group"><label>Nama Paket</label><input type="text" name="name" class="form-input" placeholder="Home 20M" required /></div><div class="form-group"><label>Kecepatan</label><input type="text" name="speed" class="form-input" placeholder="20Mbps" required /></div></div>
+        <div class="form-row"><div class="form-group"><label>Harga (Rp)</label><input type="number" name="price" class="form-input" required /></div><div class="form-group"><label>Deskripsi</label><input type="text" name="description" class="form-input" /></div></div>
+        <div class="form-row"><div class="form-group"><label>Normal Profile</label><input type="text" name="normal_profile" class="form-input" placeholder="default" value="default" /></div><div class="form-group"><label>Isolir Profile</label><input type="text" name="isolir_profile" class="form-input" placeholder="terisolir" value="terisolir" /></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('packageModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form>
+    </div>
+  </div>
+
+  <!-- Edit Package -->
+  <div id="editPackageModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Edit Paket Internet</h3><button class="modal-close" onclick="closeModal('editPackageModal')">&times;</button></div>
+      <form id="editPackageForm" onsubmit="submitEditPackage(event)"><div class="modal-body">
+        <input type="hidden" name="id" id="editPkgId" />
+        <div class="form-row"><div class="form-group"><label>Nama Paket</label><input type="text" name="name" id="editPkgName" class="form-input" required /></div><div class="form-group"><label>Kecepatan</label><input type="text" name="speed" id="editPkgSpeed" class="form-input" required /></div></div>
+        <div class="form-row"><div class="form-group"><label>Harga (Rp)</label><input type="number" name="price" id="editPkgPrice" class="form-input" required /></div><div class="form-group"><label>Deskripsi</label><input type="text" name="description" id="editPkgDesc" class="form-input" /></div></div>
+        <div class="form-row"><div class="form-group"><label>Normal Profile</label><input type="text" name="normal_profile" id="editPkgNormal" class="form-input" placeholder="default" /></div><div class="form-group"><label>Isolir Profile</label><input type="text" name="isolir_profile" id="editPkgIsolir" class="form-input" placeholder="terisolir" /></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('editPackageModal')">Batal</button><button type="submit" class="btn btn-primary">Update</button></div></form>
+    </div>
+  </div>
+
+  <!-- Add Invoice -->
+  <div id="invoiceModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Buat Tagihan Baru</h3><button class="modal-close" onclick="closeModal('invoiceModal')">&times;</button></div>
+      <form id="invoiceForm" onsubmit="submitInvoice(event)"><div class="modal-body">
+        <div class="form-group"><label>Pelanggan</label><select name="customer_id" class="form-input" id="invCustomerSelect" required><option value="">Pilih Pelanggan</option></select></div>
+        <div class="form-row"><div class="form-group"><label>Jumlah (Rp)</label><input type="number" name="amount" class="form-input" required /></div><div class="form-group"><label>Jatuh Tempo</label><input type="date" name="due_date" class="form-input" required /></div></div>
+        <div class="form-group"><label>Deskripsi</label><input type="text" name="description" class="form-input" placeholder="Tagihan Bulanan" /></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('invoiceModal')">Batal</button><button type="submit" class="btn btn-primary">Buat Tagihan</button></div></form>
+    </div>
+  </div>
+
+  <!-- Bulk Generate Invoice -->
+  <div id="bulkInvoiceModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>📦 Generate Tagihan Massal</h3><button class="modal-close" onclick="closeModal('bulkInvoiceModal')">&times;</button></div>
+      <div class="modal-body">
+        <div class="info-box">ℹ️ Tagihan akan dibuat otomatis untuk <strong>semua pelanggan aktif</strong> sesuai harga paket masing-masing. Pelanggan yang sudah memiliki tagihan di bulan tersebut akan dilewati.</div>
+        <div class="form-group"><label>Tanggal Jatuh Tempo</label><input type="date" id="bulkDueDate" class="form-input" required /></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('bulkInvoiceModal')">Batal</button><button class="btn btn-primary" onclick="generateBulkInvoices()">🚀 Generate Semua</button></div>
+    </div>
+  </div>
+
+  <!-- Add MikroTik -->
+  <div id="mikrotikModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Tambah Router MikroTik</h3><button class="modal-close" onclick="closeModal('mikrotikModal')">&times;</button></div>
+      <form id="mikrotikForm" onsubmit="submitMikrotik(event)"><div class="modal-body">
+        <div class="form-group"><label>Nama Router</label><input type="text" name="name" class="form-input" placeholder="Router Pusat" required /></div>
+        <div class="form-row"><div class="form-group"><label>Host / IP</label><input type="text" name="host" class="form-input" placeholder="192.168.1.1" required /></div><div class="form-group"><label>Port API (HTTPS)</label><input type="number" name="port" class="form-input" value="443" required /></div></div>
+        <div class="form-row"><div class="form-group"><label>Username</label><input type="text" name="username" class="form-input" required /></div><div class="form-group"><label>Password</label><input type="password" name="password" class="form-input" required /></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('mikrotikModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form>
+    </div>
+  </div>
+
+  <!-- PPPoE Profile Modal -->
+  <div id="pppoeProfileModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Tambah PPPoE Profile</h3><button class="modal-close" onclick="closeModal('pppoeProfileModal')">&times;</button></div>
+      <form id="pppoeProfileForm" onsubmit="submitPPPoEProfile(event)"><div class="modal-body">
+        <div class="form-group"><label>Nama Profile</label><input type="text" name="name" class="form-input" placeholder="default / terisolir" required /></div>
+        <div class="form-row"><div class="form-group"><label>Local Address</label><input type="text" name="local-address" class="form-input" placeholder="10.0.0.1" /></div><div class="form-group"><label>Remote Address (Pool)</label><input type="text" name="remote-address" class="form-input" placeholder="pool-pppoe" /></div></div>
+        <div class="form-row"><div class="form-group"><label>Rate Limit (rx/tx)</label><input type="text" name="rate-limit" class="form-input" placeholder="20M/20M" /></div><div class="form-group"><label>Parent Queue</label><input type="text" name="parent-queue" class="form-input" placeholder="none" /></div></div>
+        <div class="form-row"><div class="form-group"><label>DNS Server</label><input type="text" name="dns-server" class="form-input" placeholder="8.8.8.8,8.8.4.4" /></div><div class="form-group"><label>Only One</label><select name="only-one" class="form-input"><option value="default">default</option><option value="yes">yes</option><option value="no">no</option></select></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('pppoeProfileModal')">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div></form>
+    </div>
+  </div>
+
+  <!-- Edit PPPoE Profile Modal -->
+  <div id="editPPPoEProfileModal" class="modal-overlay">
+    <div class="modal"><div class="modal-header"><h3>Edit PPPoE Profile</h3><button class="modal-close" onclick="closeModal('editPPPoEProfileModal')">&times;</button></div>
+      <form id="editPPPoEProfileForm" onsubmit="submitEditPPPoEProfile(event)"><div class="modal-body">
+        <input type="hidden" name="_id" id="editProfileId" />
+        <div class="form-group"><label>Nama Profile</label><input type="text" name="name" id="editProfileName" class="form-input" required /></div>
+        <div class="form-row"><div class="form-group"><label>Local Address</label><input type="text" name="local-address" id="editProfileLocal" class="form-input" /></div><div class="form-group"><label>Remote Address (Pool)</label><input type="text" name="remote-address" id="editProfileRemote" class="form-input" /></div></div>
+        <div class="form-row"><div class="form-group"><label>Rate Limit (rx/tx)</label><input type="text" name="rate-limit" id="editProfileRate" class="form-input" /></div><div class="form-group"><label>Parent Queue</label><input type="text" name="parent-queue" id="editProfileParent" class="form-input" /></div></div>
+        <div class="form-row"><div class="form-group"><label>DNS Server</label><input type="text" name="dns-server" id="editProfileDNS" class="form-input" /></div><div class="form-group"><label>Only One</label><select name="only-one" id="editProfileOnlyOne" class="form-input"><option value="default">default</option><option value="yes">yes</option><option value="no">no</option></select></div></div>
+      </div><div class="modal-footer"><button type="button" class="btn btn-secondary" onclick="closeModal('editPPPoEProfileModal')">Batal</button><button type="submit" class="btn btn-primary">Update</button></div></form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="/billing/billing.js"></script>
+</body>
+</html>
